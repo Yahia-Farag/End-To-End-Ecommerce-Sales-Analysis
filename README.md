@@ -8,11 +8,11 @@
 ## 📌 Project Overview
 An end-to-end interactive Business Intelligence project analyzing e-commerce sales performance across **Nov 2025 – Apr 2026**, tracking net revenue, Average Order Value (**AOV**), order volume, unit sales, customer base, and product/category return rates. Starting from raw transactional data explored in **SQL** and cleaned in **Power Query** into a single-direction **Star Schema**, the solution combines **DAX** measures with an interactive **Power BI** dashboard styled with a clean dual-tone palette (**Charcoal/Grey** for `2025` and **Blue** for `2026`).
 
-![E-Commerce Sales & Performance Dashboard](Dashboard.png)
+![E-Commerce Sales & Performance Dashboard](Dashboard/Dashboard.png)
 
 ## 🔗 Live Interactive Dashboard
 
-[View the Live Dashboard Here](https://app.powerbi.com/view?r=eyJrIjoiN2FmMWVhNGEtOTg4Yy00MmI5LTk0YjctODQ4MWFkNzE2MzhkIiwidCI6IjJiYjZlNWJjLWMxMDktNDdmYi05NDMzLWMxYzZmNGZhMzNmZiIsImMiOjl9)
+[View Live Dashboard](https://app.powerbi.com/view?r=eyJrIjoiN2FmMWVhNGEtOTg4Yy00MmI5LTk0YjctODQ4MWFkNzE2MzhkIiwidCI6IjJiYjZlNWJjLWMxMDktNDdmYi05NDMzLWMxYzZmNGZhMzNmZiIsImMiOjl9)
 
 ---
 
@@ -28,12 +28,12 @@ An end-to-end interactive Business Intelligence project analyzing e-commerce sal
 
 ## 🧹 Data Cleaning & Transformation (SQL & Power Query)
 Raw e-commerce records were audited and prepared before building the semantic model:
-- **SQL Exploration & Metric Validation:** Queried raw transactional data in `ecommerce_orders.sql` to verify date coverage (`2025–2026`), order counts, pricing/quantity fields, segment/category standardization, and return behavior prior to reporting.
+- **SQL Exploration & Metric Validation:** Queried raw transactional data in `SQL/ecommerce_orders.sql` to verify date coverage (`2025–2026`), order counts, pricing/quantity fields, segment/category standardization, and return behavior prior to reporting.
 - **Mixed Date Format Resolution (Power Query):** Resolved inconsistent date formats (`YYYY-MM-DD`, `DD/MM/YYYY`, and `MM/DD/YYYY`) by grouping records by `order_id` to propagate valid order dates across multi-line orders without fabricating missing dates.
 - **Transparent Handling of Missing Order Dates:** Preserved orders lacking raw dates in headline KPI totals (`$233.12K` Net Sales) while excluding `$25.31K` (`10.86%`) from time-based visuals (`Net Sales by Quarter` showing `$207.81K`) with clear dashboard annotation.
 - **Star Schema Normalization:** Restructured the data in **Power Query** into a clean **Star Schema** comprising `fact_orders` connected via one-to-many (`1:*`) single-direction relationships to `dim_date`, `dim_products`, and `dim_customers`.
 
-![Data Model](Data%20model.png)
+![Data Model](Documentation/Data%20model.png)
 
 ---
 
@@ -59,12 +59,15 @@ Raw e-commerce records were audited and prepared before building the semantic mo
 ---
 
 ## 📂 Repository Structure
-- `ecommerce_orders_uncleaned.csv` — Raw e-commerce order-level dataset prior to cleaning.
-- `ecommerce_orders_cleaned.xlsx` — Cleaned e-commerce dataset prepared for modeling and analysis.
-- `ecommerce_orders.sql` — SQL queries for exploration and validation.
-- `ecommerce_orders.pbix` — Interactive Power BI Desktop report file including Star Schema model, DAX measures, and visuals.
-- `Dashboard.png` — High-resolution export of the final dashboard.
-- `Data model.png` — Screenshot of the single-direction Star Schema data model.
+- `Dashboard/`
+  - `Dashboard.png` — High-resolution export of the final dashboard.
+  - `ecommerce_orders.pbix` — Interactive Power BI Desktop report file including Star Schema model, DAX measures, and visuals.
+- `Documentation/`
+  - `Data model.png` — Screenshot of the single-direction Star Schema data model.
+  - `ecommerce_orders_uncleaned.csv` — Raw e-commerce order-level dataset prior to cleaning.
+  - `ecommerce_orders_cleaned.xlsx` — Cleaned e-commerce dataset prepared for modeling and analysis.
+- `SQL/`
+  - `ecommerce_orders.sql` — SQL queries for exploration and validation.
 
 ---
 
